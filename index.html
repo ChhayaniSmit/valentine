@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Smit & Rutvika | Perfect</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,301 +12,197 @@
     <style>
         /* --- CSS VARIABLES & RESET --- */
         :root {
-            --primary: #d63384; /* Deep Romantic Pink */
-            --secondary: #ffccd5; /* Soft Pink */
-            --accent: #fff0f3; /* Lightest Pink */
-            --envelope: #f8f9fa;
+            --primary: #d63384; 
+            --secondary: #ffccd5;
+            --accent: #fff0f3;
             --text: #4a4a4a;
             --dark: #2d0a15;
-            --gold: #c5a059;
             --font-head: 'Playfair Display', serif;
             --font-script: 'Dancing Script', cursive;
             --font-body: 'Poppins', sans-serif;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
         body {
             font-family: var(--font-body);
             background-color: var(--accent);
             color: var(--text);
-            overflow-x: hidden;
+            overflow-x: hidden; /* Prevents side scroll glitch */
             line-height: 1.6;
         }
 
+        /* --- START OVERLAY (Fixes Audio Glitch) --- */
+        #start-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            z-index: 9999;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            color: white; text-align: center;
+            transition: opacity 0.8s ease;
+        }
+        
+        .start-btn {
+            padding: 15px 40px; background: white; color: var(--primary);
+            border: none; border-radius: 50px; font-size: 1.5rem;
+            margin-top: 20px; cursor: pointer; font-weight: bold;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+
         /* --- ANIMATIONS --- */
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
-        }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        
+        /* Reveal Animation */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
 
-        @keyframes pulse {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(214, 51, 132, 0.7); }
-            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(214, 51, 132, 0); }
-            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(214, 51, 132, 0); }
-        }
-
-        /* Scroll Reveal Class */
-        .reveal {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 1s ease-out;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* --- SECTION 1: LANDING SCREEN --- */
+        /* --- HEADER --- */
         header {
-            height: 100vh;
+            height: 100vh; height: 100dvh; /* Mobile Fix */
             width: 100%;
             background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center; position: relative; overflow: hidden;
         }
 
-        /* Floating Lyrics Background */
-        .bg-lyric {
-            position: absolute;
-            color: rgba(255, 255, 255, 0.3);
-            font-family: var(--font-script);
-            font-size: 1.5rem;
-            animation: float 8s ease-in-out infinite;
-            z-index: 0;
-            white-space: nowrap;
-        }
-
-        .hero-content {
-            z-index: 2;
-            padding: 20px;
-        }
+        .hero-content { z-index: 2; padding: 20px; width: 90%; }
 
         h1 {
-            font-family: var(--font-script);
-            font-size: 4.5rem;
-            color: #fff;
-            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
-            margin-bottom: 10px;
+            font-family: var(--font-script); font-size: 3.5rem;
+            color: #fff; text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            line-height: 1.2; margin-bottom: 10px;
         }
 
         .subtitle {
-            font-family: var(--font-head);
-            font-size: 1.5rem;
-            color: #fff;
-            margin-bottom: 30px;
-            font-style: italic;
-            opacity: 0.9;
+            font-family: var(--font-head); font-size: 1.2rem;
+            color: #fff; opacity: 0.9;
         }
 
-        .cta-btn {
-            padding: 15px 40px;
-            background: white;
-            color: var(--primary);
-            border: none;
-            border-radius: 50px;
-            font-size: 1.2rem;
-            cursor: pointer;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .cta-btn:hover { transform: translateY(-5px); }
-
-        /* --- SECTION 2: OUR STORY --- */
-        .section-padding { padding: 80px 20px; }
-        .container { max-width: 1100px; margin: 0 auto; }
-
+        /* --- SECTIONS --- */
+        .section-padding { padding: 60px 20px; }
+        .container { max-width: 1100px; margin: 0 auto; width: 100%; }
+        
         .section-title {
-            text-align: center;
-            font-family: var(--font-head);
-            font-size: 3rem;
-            color: var(--dark);
-            margin-bottom: 50px;
+            text-align: center; font-family: var(--font-head);
+            font-size: 2.5rem; color: var(--dark); margin-bottom: 40px;
         }
 
         .story-box {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
-            text-align: center;
-            font-size: 1.2rem;
-            line-height: 1.8;
-            border: 1px solid var(--secondary);
+            background: white; padding: 30px 20px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center;
+            font-size: 1.1rem; border: 1px solid var(--secondary);
         }
 
-        /* --- SECTION 3: OPEN WHEN ENVELOPES (NEW) --- */
+        /* --- ENVELOPES (Mobile Optimized) --- */
         .envelope-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 30px;
-            padding: 20px;
+            display: grid; grid-template-columns: repeat(2, 1fr); /* 2 per row on mobile */
+            gap: 15px;
         }
 
         .envelope-card {
-            background: #fff;
-            height: 180px;
-            border-radius: 10px;
-            position: relative;
-            cursor: pointer;
-            transition: transform 0.3s;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            border: 2px dashed var(--secondary);
-            overflow: hidden;
+            background: #fff; height: 140px; border-radius: 10px;
+            cursor: pointer; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center; border: 2px dashed var(--secondary);
+            transition: transform 0.2s;
         }
+        
+        .envelope-card:active { transform: scale(0.95); background: var(--accent); }
+        .envelope-icon { font-size: 2.5rem; margin-bottom: 5px; }
+        .envelope-title { font-size: 0.9rem; font-weight: 600; color: var(--text); padding: 0 5px; }
 
-        .envelope-card::before {
-            content: '💌';
-            font-size: 3rem;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .envelope-card:hover {
-            transform: translateY(-10px) rotate(2deg);
-            background: var(--accent);
-            border-color: var(--primary);
-        }
-
-        .envelope-title {
-            padding: 0 20px;
-            font-weight: 600;
-            color: var(--text);
-            font-family: var(--font-head);
-        }
-
-        /* --- SECTION 4: REASONS I LOVE YOU --- */
+        /* --- FLIP CARDS (Tap Fix) --- */
         .reasons-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 25px;
+            display: grid; grid-template-columns: 1fr; /* 1 per row on mobile for focus */
+            gap: 20px; max-width: 400px; margin: 0 auto;
         }
 
-        .card-perspective { perspective: 1000px; height: 250px; }
+        .card-perspective { perspective: 1000px; height: 200px; cursor: pointer; }
         .card-inner {
             position: relative; width: 100%; height: 100%;
-            text-align: center; transition: transform 0.8s;
-            transform-style: preserve-3d; cursor: pointer;
+            text-align: center; transition: transform 0.6s;
+            transform-style: preserve-3d;
         }
-        .card-perspective:hover .card-inner { transform: rotateY(180deg); }
         
+        .card-perspective.flipped .card-inner { transform: rotateY(180deg); } /* Class based flip */
+
         .card-front, .card-back {
             position: absolute; width: 100%; height: 100%;
             backface-visibility: hidden; border-radius: 15px;
             display: flex; align-items: center; justify-content: center;
             flex-direction: column; padding: 20px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
         .card-front { background: white; border: 2px solid var(--secondary); }
         .card-back { background: var(--primary); color: white; transform: rotateY(180deg); }
         .icon { font-size: 3rem; margin-bottom: 10px; color: var(--primary); }
 
-        /* --- SECTION 5: LOVE LETTER --- */
+        /* --- LETTER & TIMER --- */
         .letter-container {
-            background: #fff;
-            padding: 40px;
-            max-width: 700px;
-            margin: 0 auto;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            border-radius: 5px;
-            position: relative;
+            background: #fff; padding: 30px 20px; border-radius: 5px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
         }
-        .typewriter-text {
-            font-family: var(--font-head);
-            font-size: 1.2rem;
-            color: #333;
-            line-height: 1.8;
-        }
-
-        /* --- SECTION 6: COUNTDOWN --- */
+        
         .timer-wrapper {
-            background: var(--dark);
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-            border-radius: 20px;
-            margin-top: 40px;
+            background: var(--dark); color: white; padding: 40px 10px;
+            border-radius: 20px; text-align: center;
         }
-        .timer { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 30px; }
-        .time-box { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; min-width: 100px; }
-        .time-val { font-size: 2.5rem; font-weight: bold; font-family: var(--font-head); display: block; }
-        .time-label { font-size: 0.9rem; text-transform: uppercase; opacity: 0.8; }
-
-        /* --- SECRET BUTTON --- */
-        .secret-btn {
-            background: white; color: var(--primary);
-            border: 2px solid var(--primary); padding: 15px 30px;
-            font-size: 1.2rem; border-radius: 50px; cursor: pointer; transition: 0.3s;
-        }
-        .secret-btn:hover { background: var(--primary); color: white; }
+        .timer { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+        .time-box { background: rgba(255,255,255,0.1); padding: 10px; border-radius: 8px; min-width: 65px; }
+        .time-val { font-size: 1.5rem; font-weight: bold; display: block; }
+        .time-label { font-size: 0.7rem; text-transform: uppercase; }
 
         /* --- MODAL --- */
         .modal {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8); z-index: 1000;
-            justify-content: center; align-items: center;
+            background: rgba(0,0,0,0.85); z-index: 10000;
+            justify-content: center; align-items: center; padding: 20px;
         }
         .modal-content {
-            background: white; padding: 40px; border-radius: 20px;
-            text-align: center; max-width: 500px; width: 90%;
-            position: relative; animation: pulse 2s infinite;
+            background: white; padding: 30px; border-radius: 20px;
+            text-align: center; width: 100%; max-width: 400px;
         }
         .close-modal {
-            margin-top: 20px; padding: 10px 20px; background: #333;
-            color: white; border: none; cursor: pointer; border-radius: 5px;
+            margin-top: 20px; padding: 10px 25px; background: var(--primary);
+            color: white; border: none; border-radius: 50px; font-size: 1rem;
         }
 
         /* --- MUSIC PLAYER --- */
         .music-player {
-            position: fixed; bottom: 20px; right: 20px;
-            background: white; padding: 12px 20px; border-radius: 50px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.2); z-index: 900;
-            display: flex; align-items: center; gap: 15px;
-            border: 1px solid var(--primary);
+            position: fixed; bottom: 15px; right: 15px;
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(5px);
+            padding: 8px 15px; border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 900;
+            display: flex; align-items: center; gap: 10px; border: 1px solid var(--primary);
         }
-        .music-info { font-size: 0.9rem; font-weight: bold; color: var(--primary); }
         .music-btn {
             background: var(--primary); color: white; border: none;
-            width: 35px; height: 35px; border-radius: 50%; cursor: pointer;
+            width: 30px; height: 30px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-        }
-
-        @media (max-width: 768px) {
-            h1 { font-size: 3rem; }
-            .timer { gap: 10px; }
-            .time-box { min-width: 70px; padding: 10px; }
         }
     </style>
 </head>
 <body>
 
+    <div id="start-overlay">
+        <h1 style="font-size: 2.5rem;">For Rutvika ❤️</h1>
+        <p>Turn up your volume</p>
+        <button class="start-btn" onclick="enterSite()">Tap to Open</button>
+    </div>
+
     <header id="home">
-        <div class="bg-lyric" style="top: 10%; left: 10%;">I found a love for me...</div>
-        <div class="bg-lyric" style="top: 20%; right: 10%;">Darling, just kiss me slow...</div>
-        <div class="bg-lyric" style="top: 80%; left: 20%;">I see my future in your eyes...</div>
-        <div class="bg-lyric" style="top: 70%; right: 15%;">Dancing in the dark...</div>
-        
         <div class="hero-content">
             <h1>Rutvika & Smit</h1>
-            <p class="subtitle">"We are still young, but we're so in love..."</p>
-            <a href="#story" class="cta-btn" onclick="startMusic()">Begin Our Journey</a>
+            <p class="subtitle">"I found a love for me..."</p>
+            <div style="margin-top: 20px; font-size: 2rem; animation: float 3s infinite;">⬇</div>
         </div>
     </header>
 
-    <section id="story" class="section-padding reveal">
+    <section class="section-padding reveal">
         <div class="container">
             <h2 class="section-title">Our Story</h2>
             <div class="story-box">
@@ -315,8 +211,6 @@
                     It feels like the lyrics of "Perfect" were written just for us. 
                     Every laugh we share, every challenge we face, and every memory we make 
                     just proves that we are a perfect team.
-                    <br><br>
-                    Thank you for choosing me, every single day.
                 </p>
             </div>
         </div>
@@ -325,26 +219,18 @@
     <section class="section-padding reveal" style="background: white;">
         <div class="container">
             <h2 class="section-title">Open When...</h2>
-            <p style="text-align: center; margin-bottom: 30px; color: #777;">Click an envelope when you feel this way</p>
-            
             <div class="envelope-grid">
                 <div class="envelope-card" onclick="openEnvelope('miss')">
-                    <div class="envelope-title">You Miss Me</div>
+                    <div class="envelope-icon">💌</div><div class="envelope-title">You Miss Me</div>
                 </div>
                 <div class="envelope-card" onclick="openEnvelope('sad')">
-                    <div class="envelope-title">You Feel Sad</div>
+                    <div class="envelope-icon">😢</div><div class="envelope-title">You Feel Sad</div>
                 </div>
                 <div class="envelope-card" onclick="openEnvelope('happy')">
-                    <div class="envelope-title">You Are Happy</div>
+                    <div class="envelope-icon">🥳</div><div class="envelope-title">You Are Happy</div>
                 </div>
                 <div class="envelope-card" onclick="openEnvelope('mad')">
-                    <div class="envelope-title">You Are Mad at Me</div>
-                </div>
-                <div class="envelope-card" onclick="openEnvelope('doubt')">
-                    <div class="envelope-title">You Doubt Yourself</div>
-                </div>
-                <div class="envelope-card" onclick="openEnvelope('future')">
-                    <div class="envelope-title">Thinking of Future</div>
+                    <div class="envelope-icon">😠</div><div class="envelope-title">You Are Mad</div>
                 </div>
             </div>
         </div>
@@ -352,33 +238,36 @@
 
     <section class="section-padding reveal">
         <div class="container">
-            <h2 class="section-title">Why You Are Perfect</h2>
+            <h2 class="section-title">Why I Love You</h2>
+            <p style="text-align: center; margin-bottom: 20px; opacity: 0.6;">(Tap cards to flip)</p>
             <div class="reasons-grid">
-                <div class="card-perspective"><div class="card-inner">
-                    <div class="card-front"><div class="icon">✨</div><h3>Your Soul</h3></div>
-                    <div class="card-back"><p>Pure, kind, and beautiful.</p></div>
-                </div></div>
-                <div class="card-perspective"><div class="card-inner">
-                    <div class="card-front"><div class="icon">🧠</div><h3>Your Mind</h3></div>
-                    <div class="card-back"><p>You inspire me to be better.</p></div>
-                </div></div>
-                <div class="card-perspective"><div class="card-inner">
-                    <div class="card-front"><div class="icon">😂</div><h3>Your Laugh</h3></div>
-                    <div class="card-back"><p>My favorite sound in the world.</p></div>
-                </div></div>
-                <div class="card-perspective"><div class="card-inner">
-                    <div class="card-front"><div class="icon">❤️</div><h3>Us</h3></div>
-                    <div class="card-back"><p>I love who I am when I'm with you.</p></div>
-                </div></div>
+                <div class="card-perspective" onclick="this.classList.toggle('flipped')">
+                    <div class="card-inner">
+                        <div class="card-front"><div class="icon">✨</div><h3>Your Soul</h3></div>
+                        <div class="card-back"><p>Pure, kind, and beautiful.</p></div>
+                    </div>
+                </div>
+                <div class="card-perspective" onclick="this.classList.toggle('flipped')">
+                    <div class="card-inner">
+                        <div class="card-front"><div class="icon">🧠</div><h3>Your Mind</h3></div>
+                        <div class="card-back"><p>You inspire me to be better.</p></div>
+                    </div>
+                </div>
+                <div class="card-perspective" onclick="this.classList.toggle('flipped')">
+                    <div class="card-inner">
+                        <div class="card-front"><div class="icon">😂</div><h3>Your Laugh</h3></div>
+                        <div class="card-back"><p>My favorite sound.</p></div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <section class="section-padding reveal" style="background-color: #fff0f3;">
         <div class="container">
-            <h2 class="section-title">My Vow to You</h2>
+            <h2 class="section-title">My Vow</h2>
             <div class="letter-container">
-                <p class="typewriter-text" id="typewriter"></p>
+                <p id="typewriter" style="font-family: var(--font-head);"></p>
             </div>
         </div>
     </section>
@@ -386,26 +275,18 @@
     <section class="section-padding reveal">
         <div class="container">
             <div class="timer-wrapper">
-                <h2>Loving You For</h2>
-                <div class="timer" id="timer">
+                <h3>Loving You For</h3>
+                <div class="timer">
                     <div class="time-box"><span class="time-val" id="days">0</span><span class="time-label">Days</span></div>
-                    <div class="time-box"><span class="time-val" id="hours">0</span><span class="time-label">Hours</span></div>
-                    <div class="time-box"><span class="time-val" id="minutes">0</span><span class="time-label">Mins</span></div>
-                    <div class="time-box"><span class="time-val" id="seconds">0</span><span class="time-label">Secs</span></div>
+                    <div class="time-box"><span class="time-val" id="hours">0</span><span class="time-label">Hrs</span></div>
+                    <div class="time-box"><span class="time-val" id="minutes">0</span><span class="time-label">Min</span></div>
+                    <div class="time-box"><span class="time-val" id="seconds">0</span><span class="time-label">Sec</span></div>
                 </div>
             </div>
         </div>
     </section>
-
-    <section class="section-padding reveal" style="text-align: center;">
-        <button class="secret-btn" onclick="openSecret()">Click for a secret 💌</button>
-    </section>
-
-    <footer>
-        <p>Made with endless love by Smit for Rutvika | Valentine's Day 2026</p>
-    </footer>
-
-    <div class="modal" id="genericModal">
+    
+    <div style="height: 50px;"></div> <div class="modal" id="genericModal">
         <div class="modal-content">
             <h2 id="modalTitle" style="color: var(--primary); font-family: var(--font-script);">Title</h2>
             <p id="modalBody" style="margin: 20px 0; font-size: 1.1rem;">Message</p>
@@ -414,67 +295,62 @@
     </div>
 
     <div class="music-player">
-        <div class="music-info">
-            <span style="font-size: 0.8rem; display: block; color: #999;">Now Playing</span>
-            Perfect - Ed Sheeran
-        </div>
-        <button class="music-btn" id="playBtn" onclick="toggleMusic()">▶</button>
-        <audio id="bgMusic" loop>
-            <source src="perfect.mp3" type="audio/mpeg">
-        </audio>
+        <span style="font-size: 0.8rem;">🎵 Perfect</span>
+        <button class="music-btn" id="playBtn" onclick="toggleMusic()">⏸</button>
     </div>
+    
+    <audio id="bgMusic" loop>
+        <source src="perfect.mp3" type="audio/mpeg">
+    </audio>
 
     <script>
-        // --- 1. OPEN WHEN LOGIC ---
+        // --- 1. SETUP & AUDIO FIX ---
+        const audio = document.getElementById('bgMusic');
+        const overlay = document.getElementById('start-overlay');
+        const playBtn = document.getElementById('playBtn');
+
+        function enterSite() {
+            // Attempt to play audio immediately on interaction
+            audio.play().then(() => {
+                playBtn.innerText = '⏸';
+            }).catch(error => {
+                console.log("Audio play failed: " + error);
+                playBtn.innerText = '▶';
+            });
+
+            // Fade out overlay
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 800);
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerText = '⏸';
+            } else {
+                audio.pause();
+                playBtn.innerText = '▶';
+            }
+        }
+
+        // --- 2. ENVELOPE MESSAGES ---
         const messages = {
             'miss': "Remember that I am just a phone call away. Look at the moon, I'm looking at it too.",
             'sad': "I hate seeing you sad. Remember that you are strong, beautiful, and loved beyond measure.",
             'happy': "I wish I was there to celebrate with you! Your happiness is my happiness.",
-            'mad': "I'm sorry. I never want to hurt you. Take a deep breath, and let's talk. I love you.",
-            'doubt': "You are capable of amazing things. Believe in yourself like I believe in you.",
-            'future': "I see a beautiful house, laughter, travel, and growing old together. You are my future."
+            'mad': "I'm sorry. I never want to hurt you. Take a deep breath, and let's talk. I love you."
         };
 
         function openEnvelope(type) {
-            document.getElementById('modalTitle').innerText = "Open When...";
+            document.getElementById('modalTitle').innerText = "For You...";
             document.getElementById('modalBody').innerText = messages[type];
-            document.getElementById('genericModal').style.display = 'flex';
-        }
-
-        function openSecret() {
-            document.getElementById('modalTitle').innerText = "My Promise";
-            document.getElementById('modalBody').innerText = "I promise to hold your hand when we are 80 and listening to this song. You are my Perfect.";
             document.getElementById('genericModal').style.display = 'flex';
         }
 
         function closeModal() {
             document.getElementById('genericModal').style.display = 'none';
-        }
-
-        // --- 2. MUSIC PLAYER LOGIC ---
-        const audio = document.getElementById('bgMusic');
-        const playBtn = document.getElementById('playBtn');
-        let isPlaying = false;
-        
-        function startMusic() {
-            // Try to play when user interacts with page
-            if(!isPlaying) {
-                audio.play().then(() => {
-                    isPlaying = true;
-                    playBtn.innerText = '⏸';
-                }).catch(e => console.log("Audio autoplay blocked, waiting for click"));
-            }
-        }
-
-        function toggleMusic() {
-            if (isPlaying) {
-                audio.pause();
-                playBtn.innerText = '▶';
-            } else {
-                audio.play();
-                playBtn.innerText = '⏸';
-            }
-            isPlaying = !isPlaying;
         }
 
         // --- 3. SCROLL REVEAL ---
@@ -483,21 +359,19 @@
             const windowHeight = window.innerHeight;
             revealElements.forEach((reveal) => {
                 const elementTop = reveal.getBoundingClientRect().top;
-                if (elementTop < windowHeight - 100) reveal.classList.add('active');
+                if (elementTop < windowHeight - 50) reveal.classList.add('active');
             });
         };
         window.addEventListener('scroll', revealOnScroll);
 
         // --- 4. TYPEWRITER ---
-        const letterText = "Dearest Rutvika, \n\n'I found a love, to carry more than just my secrets, to carry love, to carry children of our own.' \n\nEvery time I hear this song, I think of you. You are the woman I want to dance with in the dark, barefoot on the grass. \n\nHappy Valentine's Day. \n\nLove, Smit.";
+        const letterText = "Dearest Rutvika, \n\n'I found a love, to carry more than just my secrets.' \n\nEvery time I hear this song, I think of you. You are the woman I want to dance with in the dark. \n\nHappy Valentine's Day. \n\nLove, Smit.";
         let i = 0;
         const letterSection = document.querySelector('.letter-container');
         
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if(entry.isIntersecting && i === 0) {
-                    typeWriter();
-                }
+                if(entry.isIntersecting && i === 0) typeWriter();
             });
         });
         observer.observe(letterSection);
@@ -510,8 +384,8 @@
             }
         }
 
-        // --- 5. TIMER (Set Date Here) ---
-        const startDate = new Date(2023, 2, 14).getTime(); // YEAR, MONTH(0-11), DAY
+        // --- 5. TIMER ---
+        const startDate = new Date(2023, 2, 14).getTime(); // Change Date Here
         setInterval(() => {
             const now = new Date().getTime();
             const dist = now - startDate;
